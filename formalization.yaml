@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 Formalization of Erdős Problem #1185 (JSP-000990)"
+  description: >-
+    A complete, elementary, clean-room Lean 4 formalization of Erdős Problem #1185
+    (JSP-000990), resolving the Erdős–Mauldin question (1980) in the negative already
+    for k = 3: there exists a universal density δ = 1/8 > 0 such that for every m ≥ 1
+    and every N₀, there exist N ≥ N₀ and subsets A, B ⊆ {1, ..., N} with |A| ≥ δ N,
+    |B| ≥ m, and no non-trivial 3-term arithmetic progression in A whose common
+    difference lies in B - B. Proved via an explicit Sidon-exponent quadratic-phase
+    construction (e_j = 3^j, B(m) = {8^(3^j) : j < m}, Q(m) = 8 · 8^(2·3^m),
+    R(m) = ∑_{u < v < m} 8^(2·3^m - 3^u - 3^v)), pure natural-number geometric tail
+    bounds, a second-difference modular obstruction, and shift averaging over Z/Q(m)Z,
+    with zero sorry, zero native_decide, and standard axioms only.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B25", "05D10"]
+
+sources:
+  - title: "Recurrence in ergodic theory and combinatorial number theory"
+    authors:
+      - "Hillel Furstenberg"
+    type: "book"
+    location: "M. B. Porter Lectures, Princeton University Press (1981), xi+203"
+    relationship: "other"
+    note: "Original mathematical solution reference listed in JSP-000990 (no mathematical solver claim is made by the formalization author)."
+  - title: "A survey of problems in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Ann. Discrete Math. (1980), 89-115"
+    relationship: "other"
+    note: "Original problem source listed in JSP-000990 (Erdős and Mauldin, p. 92)."
+  - title: "Formal Conjectures: ErdosProblems/1185.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/1185.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/1185.lean"
+    relationship: "other"
+    note: "Formalized statements matching Challenge.lean word-for-word."
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/1185.lean"
+    relationship: "builds-on"
+    note: "Proves all three theorems formalized in FormalConjectures/ErdosProblems/1185.lean."
+
+status:
+  scope: >-
+    Proves the full, unrestricted statements of Erdős Problem #1185 (JSP-000990),
+    including the main disproof (Erdos1185.erdos_1185), the quantitative k = 3
+    counterexample variant (Erdos1185.erdos_1185.variants.k_three, with explicit
+    universal density δ = 1/8), and the singleton API theorem
+    (Erdos1185.not_hasAPWithStepInDiff_singleton), with zero sorry, zero
+    native_decide, and standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Antigravity"]
+      framework: "Open Recursion Lean (Gen 11)"
+      tool_setup: >-
+        Human-directed Open Recursion Lean (Gen 11) SkeletonPlanner and multi-kernel
+        verification workflow running locally on Apple Silicon (M5 Max).
+      cost:
+        wall_time: "~10 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M5 Max MacBook, 48 GB unified memory)"
+      prompting_notes: >-
+        Clean-room 5-module elementary number-theoretic construction (Defs,
+        SidonExponents with base-3 lacunary exponents and pure-ℕ geometric tail
+        bound, QuadraticPhase modular phase separation, ShiftAveraging double
+        counting and 3-AP second-difference obstruction, and Main assembly),
+        verified with zero sorry, zero native_decide, and paranoid 6-kernel
+        comparator.
+  spend_usd: "not tracked"
+  notes: >-
+    Complete zero-sorry Lean 4 formalization built and verified locally with
+    Open Recursion Lean (Gen 11).
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Statement definitions and theorem signatures in Challenge.lean and Erdos1185/
+    match google-deepmind/formal-conjectures/FormalConjectures/ErdosProblems/1185.lean
+    at commit 9c07ad104a66d835e6318480010d5c17f940adec word-for-word, and pass
+    lake comparator --inadvisably-no-sandbox --paranoid across all 6 kernels.
+
+alignment:
+  namespace: "Erdos1185"
+  statements:
+    - source: "Erdős Problem #1185 / JSP-000990 (Erdős–Mauldin 1980, Furstenberg 1981)"
+      lean: "Erdos1185.erdos_1185"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Erdos1185.erdos_1185 in google-deepmind/formal-conjectures."
+    - source: "Erdős Problem #1185 k=3 Counterexample / JSP-000990"
+      lean: "Erdos1185.erdos_1185.variants.k_three"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Erdos1185.erdos_1185.variants.k_three in google-deepmind/formal-conjectures."
+    - source: "Erdős Problem #1185 Singleton API Lemma / JSP-000990"
+      lean: "Erdos1185.not_hasAPWithStepInDiff_singleton"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Erdos1185.not_hasAPWithStepInDiff_singleton in google-deepmind/formal-conjectures."
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Paul Erdős, R. Daniel Mauldin, Hillel Furstenberg, and The Justin Sun Prize.

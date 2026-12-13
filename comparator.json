@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1185.not_hasAPWithStepInDiff_singleton",
+    "Erdos1185.erdos_1185",
+    "Erdos1185.erdos_1185.variants.k_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
